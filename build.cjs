@@ -13,13 +13,22 @@ if (isRoot) {
 
   const frontendDist = path.join(frontendPath, 'dist');
   const rootDist = path.join(process.cwd(), 'dist');
+  const docsDist = path.join(process.cwd(), 'docs');
 
   if (fs.existsSync(frontendDist)) {
+    // Copy to root dist/
     if (!fs.existsSync(rootDist)) {
       fs.mkdirSync(rootDist, { recursive: true });
     }
     fs.cpSync(frontendDist, rootDist, { recursive: true });
-    console.log('[ParkOptima Build] Successfully copied build output to dist/');
+
+    // Copy to docs/ for GitHub Pages (branch deploy mode)
+    if (!fs.existsSync(docsDist)) {
+      fs.mkdirSync(docsDist, { recursive: true });
+    }
+    fs.cpSync(frontendDist, docsDist, { recursive: true });
+
+    console.log('[ParkOptima Build] Successfully copied build output to dist/ and docs/');
   }
 } else {
   console.log('[ParkOptima Build] Running inside frontend directly...');
