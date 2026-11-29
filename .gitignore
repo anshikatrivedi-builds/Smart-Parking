@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Production build output
+dist/
+frontend/dist/
+
+# Environment and sensitive keys
+.env
+.env.local
+.env.*.local
+.rocketride/
+
+# Antigravity & Agent workspace artifacts
+.gemini/
+.claude/
+.antigravity/
+.vscode/
+
+# Compiled C binaries & DB caches (optional - can be rebuilt via gcc)
+*.o
+*.obj
+c_engine/parking_db.bin
+c_engine/*.o
+
+# OS Files
+.DS_Store
+Thumbs.db
